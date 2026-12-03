@@ -4,6 +4,12 @@ from ogun.ogun.utils.permissions import TECNICO, VENDEDOR
 
 # DocTypes do ERPNext que Técnico e Vendedor precisam LER (links de Cliente e
 # Item nos documentos de bancada/orçamento). Somente leitura.
+#
+# A regra criada por add_permission herda os defaults do DocPerm (report,
+# export, print, email, share...). Aqui cada direito é fixado explicitamente.
+GRANTED_RIGHTS = ("select", "read")
+REVOKED_RIGHTS = ("write", "create", "delete", "report", "export", "import", "print", "email", "share")
+
 READ_ONLY_GRANTS = {
 	"Customer": (TECNICO, VENDEDOR),
 	"Item": (TECNICO, VENDEDOR),
@@ -30,6 +36,9 @@ def grant_erpnext_read_access():
 				continue
 			try:
 				add_permission(doctype, role, 0)
-				update_permission_property(doctype, role, 0, "read", 1)
+				for right in GRANTED_RIGHTS:
+					update_permission_property(doctype, role, 0, right, 1)
+				for right in REVOKED_RIGHTS:
+					update_permission_property(doctype, role, 0, right, 0)
 			except Exception:
 				frappe.log_error(title=f"Ogun RBAC: falha ao conceder leitura de {doctype} a {role}")

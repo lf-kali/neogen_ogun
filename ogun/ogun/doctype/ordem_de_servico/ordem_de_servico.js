@@ -60,4 +60,13 @@ frappe.ui.form.on('Ordem De Servico', {
             );
         });
     },
+
+    after_save(frm) {
+        // Finalizada, a OS sai do escopo do Técnico (só vê "Em andamento"):
+        // volta para a lista em vez de deixar um form que não recarrega mais.
+        if (isTecnicoOnly() && frm.doc.status === 'Finalizada') {
+            frappe.show_alert({ message: `OS ${frm.doc.name} finalizada.`, indicator: 'green' });
+            frappe.set_route('List', 'Ordem De Servico');
+        }
+    },
 });

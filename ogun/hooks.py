@@ -158,6 +158,7 @@ has_permission = {
 }
 
 # Leitura de Customer/Item para Técnico e Vendedor (DocTypes do ERPNext)
+after_install = "ogun.setup.rbac.grant_erpnext_read_access"
 after_migrate = ["ogun.setup.rbac.grant_erpnext_read_access"]
 
 # DocType Class

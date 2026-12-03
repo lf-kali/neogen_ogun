@@ -72,23 +72,25 @@ def os_has_permission(doc, ptype=None, user=None, **kwargs):
     Técnico não conseguiria salvar a mudança para "Finalizada": no momento do
     save o doc em memória já tem o status novo.
 
-    Só pode negar (retornar False); quem concede é a DocPerm.
+    Só nega (False). True significa "sem objeção": quem concede de fato é a
+    DocPerm. Não retornar None: em algumas versões do Frappe None conta como
+    negação.
     """
     user = user or frappe.session.user
     if not is_tecnico_only(user):
-        return None
+        return True
 
     name = doc.get("name") if hasattr(doc, "get") else getattr(doc, "name", None)
     saved = name and frappe.db.get_value(
         OS_DOCTYPE, name, ["status", "tecnico_responsavel"], as_dict=True
     )
     if not saved:
-        return None  # documento novo: a DocPerm (sem create para Técnico) decide
+        return True  # documento novo: a DocPerm (sem create para Técnico) decide
 
     if saved.tecnico_responsavel != user or saved.status != STATUS_EM_ANDAMENTO:
         return False
 
-    return None
+    return True
 
 
 def validate_tecnico_changes(doc) -> None:
