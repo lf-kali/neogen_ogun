@@ -1,6 +1,6 @@
 // ogun/ogun/doctype/orcamento/orcamento.js
 
-frappe.ui.form.on('Orçamento', {
+frappe.ui.form.on('Orcamento', {
     refresh(frm) {
         // Só mostra o botão se o orçamento já estiver salvo (tem um "name")
         // e status permitir conversão

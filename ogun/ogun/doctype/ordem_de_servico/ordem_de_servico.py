@@ -11,7 +11,7 @@ class OrdemDeServico(ServiceDataController):
         self.validate_tecnico_responsavel()
 
     def validate_tecnico_responsavel(self):
-        if self.status == "Em Andamento" and not self.tecnico_responsavel:
+        if self.status == "Em andamento" and not self.tecnico_responsavel:
             frappe.throw(
                 "Defina um técnico responsável antes de iniciar a Ordem de Serviço."
             )
