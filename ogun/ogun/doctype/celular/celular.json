@@ -83,7 +83,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-05-14 16:35:20.575455",
+ "modified": "2026-12-03 12:30:00.000000",
  "modified_by": "Administrator",
  "module": "Ogun",
  "name": "Celular",
@@ -109,9 +109,19 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "Tecnico",
+   "role": "Gestor",
    "share": 1,
    "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "T\u00e9cnico"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Vendedor"
   }
  ],
  "row_format": "Dynamic",

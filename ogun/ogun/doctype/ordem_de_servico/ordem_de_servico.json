@@ -225,7 +225,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-07-20 20:48:29.360367",
+ "modified": "2026-12-03 12:30:00.000000",
  "modified_by": "Administrator",
  "module": "Ogun",
  "name": "Ordem De Servico",
@@ -252,9 +252,15 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "Tecnico",
+   "role": "Gestor",
    "share": 1,
    "write": 1
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "print": 1,
+   "role": "T\u00e9cnico"
   }
  ],
  "row_format": "Dynamic",
