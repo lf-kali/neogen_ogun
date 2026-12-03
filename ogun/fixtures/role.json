@@ -1,0 +1,38 @@
+[
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": "",
+  "is_custom": 1,
+  "name": "Gestor",
+  "restrict_to_domain": "",
+  "role_name": "Gestor",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": "/app/ordens-de-serviço",
+  "is_custom": 1,
+  "name": "Técnico",
+  "restrict_to_domain": "",
+  "role_name": "Técnico",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": "/app/orcamento",
+  "is_custom": 1,
+  "name": "Vendedor",
+  "restrict_to_domain": "",
+  "role_name": "Vendedor",
+  "two_factor_auth": 0
+ }
+]

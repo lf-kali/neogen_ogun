@@ -161,9 +161,19 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "Tecnico",
+   "role": "Gestor",
    "share": 1,
    "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "T\u00e9cnico"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Vendedor"
   }
  ],
  "row_format": "Dynamic",

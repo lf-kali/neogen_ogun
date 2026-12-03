@@ -28,7 +28,11 @@ fixtures = [
     {
         "dt": "Tipo Acessorio",
     },
-    
+    {
+        # Papéis do RBAC (ver ogun/utils/permissions.py)
+        "dt": "Role",
+        "filters": [["role_name", "in", ["Gestor", "Técnico", "Vendedor"]]],
+    },
 ]
 
 # Apps
@@ -143,13 +147,18 @@ app_include_js = "/assets/ogun/js/service_items.js"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+# Restrições de linha do Técnico na Ordem de Serviço (só "Em andamento" e
+# atribuídas a ele). As DocPerms por papel ficam nos JSONs dos DocTypes.
+permission_query_conditions = {
+    "Ordem De Servico": "ogun.ogun.utils.permissions.os_permission_query_conditions",
+}
+
+has_permission = {
+    "Ordem De Servico": "ogun.ogun.utils.permissions.os_has_permission",
+}
+
+# Leitura de Customer/Item para Técnico e Vendedor (DocTypes do ERPNext)
+after_migrate = ["ogun.setup.rbac.grant_erpnext_read_access"]
 
 # DocType Class
 # ---------------
