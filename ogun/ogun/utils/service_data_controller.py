@@ -2,11 +2,7 @@ import frappe
 from frappe.model.document import Document
 from frappe.utils import flt
 
-from ogun.ogun.utils.pricing import ItemPriceResolver
-
-# Nomes aceitos para a Price List padrão, em ordem de preferência.
-# Se nenhuma existir no site, cai na Price List de Selling Settings.
-DEFAULT_PRICE_LISTS = ("Venda Padrão", "Padrão")
+from ogun.ogun.utils.pricing import DEFAULT_PRICE_LISTS, ItemPriceResolver, get_default_price_list
 
 
 class ServiceDataController(Document):
@@ -53,13 +49,9 @@ class ServiceDataController(Document):
         Selling Settings. Sem nenhuma, avisa o usuário em vez de
         zerar os preços em silêncio.
         """
-        for name in DEFAULT_PRICE_LISTS:
-            if frappe.db.exists("Price List", name):
-                return name
-
-        fallback = frappe.db.get_single_value("Selling Settings", "selling_price_list")
-        if fallback:
-            return fallback
+        price_list = get_default_price_list()
+        if price_list:
+            return price_list
 
         frappe.msgprint(
             "Nenhuma Price List padrão encontrada ("

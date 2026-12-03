@@ -29,7 +29,8 @@
   {
    "fieldname": "marca",
    "fieldtype": "Data",
-   "label": "Marca"
+   "label": "Marca",
+   "in_list_view": 1
   },
   {
    "fieldname": "ficha_tecnica_section",
@@ -44,7 +45,8 @@
   {
    "fieldname": "modelo",
    "fieldtype": "Data",
-   "label": "Modelo"
+   "label": "Modelo",
+   "in_list_view": 1
   },
   {
    "fieldname": "sku_fabricante",
@@ -87,7 +89,8 @@
   {
    "fieldname": "marca_placa_de_video",
    "fieldtype": "Select",
-   "label": "Marca placa de video"
+   "label": "Marca placa de video",
+   "options": "Intel\nAMD\nNVIDIA\nApple\nOutra"
   },
   {
    "fieldname": "specs_section",
@@ -108,7 +111,8 @@
    "fieldname": "customer",
    "fieldtype": "Link",
    "label": "Cliente Respons\u00e1vel",
-   "options": "Customer"
+   "options": "Customer",
+   "in_list_view": 1
   },
   {
    "fieldname": "numero_de_serie",
@@ -124,7 +128,8 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Ativo\nInativo"
+   "options": "Ativo\nInativo",
+   "in_list_view": 1
   }
  ],
  "grid_page_length": 50,
@@ -165,5 +170,9 @@
  "rows_threshold_for_grid_search": 20,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "autoname": "format:NB-{#####}",
+ "naming_rule": "Expression (old style)",
+ "title_field": "modelo",
+ "search_fields": "marca,modelo,numero_de_serie"
 }

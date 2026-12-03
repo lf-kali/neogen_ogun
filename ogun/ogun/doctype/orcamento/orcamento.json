@@ -15,7 +15,7 @@
   "column_break_nvhs",
   "descricao_do_problema",
   "acessorios_entregues_section",
-  "acess\u00f3rios_entregues",
+  "acessorios_entregues",
   "checklist_inicial_section",
   "liga_normalmente",
   "tela",
@@ -89,7 +89,7 @@
    "label": "Acess\u00f3rios entregues"
   },
   {
-   "fieldname": "acess\u00f3rios_entregues",
+   "fieldname": "acessorios_entregues",
    "fieldtype": "Table",
    "options": "Acessorio Cliente"
   },

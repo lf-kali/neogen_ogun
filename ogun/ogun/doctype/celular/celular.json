@@ -21,12 +21,14 @@
   {
    "fieldname": "marca",
    "fieldtype": "Data",
-   "label": "Marca"
+   "label": "Marca",
+   "in_list_view": 1
   },
   {
    "fieldname": "modelo",
    "fieldtype": "Data",
-   "label": "Modelo"
+   "label": "Modelo",
+   "in_list_view": 1
   },
   {
    "fieldname": "marca_modelo_e_checklist_inicial_section",
@@ -62,7 +64,8 @@
    "fieldname": "customer",
    "fieldtype": "Link",
    "label": "Cliente Respons\u00e1vel",
-   "options": "Customer"
+   "options": "Customer",
+   "in_list_view": 1
   },
   {
    "fieldname": "cliente_responsavel_status_section",
@@ -73,7 +76,8 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Ativo\nInativo"
+   "options": "Ativo\nInativo",
+   "in_list_view": 1
   }
  ],
  "grid_page_length": 50,
@@ -114,5 +118,9 @@
  "rows_threshold_for_grid_search": 20,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "autoname": "format:CEL-{#####}",
+ "naming_rule": "Expression (old style)",
+ "title_field": "modelo",
+ "search_fields": "marca,modelo,imei,numero_de_serie"
 }

@@ -52,7 +52,7 @@ fixtures = [
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/ogun/css/ogun.css"
-# app_include_js = "/assets/ogun/js/ogun.js"
+app_include_js = "/assets/ogun/js/service_items.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/ogun/css/ogun.css"
