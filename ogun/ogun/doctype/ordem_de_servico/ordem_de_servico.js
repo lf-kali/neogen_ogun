@@ -7,10 +7,7 @@ frappe.ui.form.on('Ordem De Servico', {
     onload(frm) {
         frm.set_query('tecnico_responsavel', () => {
             return {
-                query: 'frappe.core.doctype.user.user.user_query',
-                filters: {
-                    role: 'Tecnico',
-                },
+                query: 'ogun.ogun.utils.permissions.tecnico_query',
             };
         });
     },

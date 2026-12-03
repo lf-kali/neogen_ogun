@@ -17,7 +17,7 @@
   "column_break_nvhs",
   "descricao_do_problema",
   "acessorios_entregues_section",
-  "acess\u00f3rios_entregues",
+  "acessorios_entregues",
   "checklist_inicial_section",
   "liga_normalmente",
   "tela",
@@ -157,7 +157,7 @@
    "fieldtype": "Small Text"
   },
   {
-   "fieldname": "acess\u00f3rios_entregues",
+   "fieldname": "acessorios_entregues",
    "fieldtype": "Table",
    "options": "Acessorio Cliente"
   },
@@ -203,7 +203,6 @@
    "fieldname": "tecnico_responsavel",
    "fieldtype": "Link",
    "label": "T\u00e9cnico Respons\u00e1vel",
-   "link_filters": "[[\"User\",\"role\",\"=\",\"Tecnico\"]]",
    "options": "User"
   },
   {
