@@ -48,6 +48,11 @@ def make_ordem_de_servico(source_name, target_doc=None):
                 "doctype": "Item Fluxo",
                 # Child table idêntica -> copiada 1:1 automaticamente
             },
+            "Acessorio Cliente": {
+                # Acessórios entregues no balcão acompanham o aparelho
+                # do orçamento para a OS
+                "doctype": "Acessorio Cliente",
+            },
         },
         target_doc,
         set_missing_values,

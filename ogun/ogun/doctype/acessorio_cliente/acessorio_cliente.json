@@ -18,6 +18,7 @@
   "_tem_layout",
   "_tem_conectividade_sem_fio",
   "_tem_capacidade",
+  "_tem_classe_velocidade",
   "_tem_potencia_watts",
   "_tem_tipo_conector",
   "_tem_padrao_tomada"
@@ -69,6 +70,15 @@
   },
   {
    "default": "0",
+   "fetch_from": "tipo_acessorio.tem_classe_velocidade",
+   "fieldname": "_tem_classe_velocidade",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "_tem_classe_velocidade",
+   "print_hide": 1
+  },
+  {
+   "default": "0",
    "fetch_from": "tipo_acessorio.tem_conectividade_sem_fio",
    "fieldname": "_tem_conectividade_sem_fio",
    "fieldtype": "Check",
@@ -100,7 +110,7 @@
    "options": "USB-C\nUSB-A\nMicro-USB\nLightning\nP2 (3.5mm)\nThunderbolt 3\nThunderbolt 4\nUSB 3.0 Tipo B (HD)\nMagSafe\nPropriet\u00e1rio\nSD\nmicroSD\nCF\nCFexpress"
   },
   {
-   "depends_on": "eval:doc._tem_wattagem == 1",
+   "depends_on": "eval:doc._tem_potencia_watts == 1",
    "fieldname": "potencia_watts",
    "fieldtype": "Int",
    "label": "Pot\u00eancia (Watts)"

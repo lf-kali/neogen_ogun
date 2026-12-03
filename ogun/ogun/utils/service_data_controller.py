@@ -4,7 +4,9 @@ from frappe.utils import flt
 
 from ogun.ogun.utils.pricing import ItemPriceResolver
 
-DEFAULT_PRICE_LIST = "Venda Padrão"
+# Nomes aceitos para a Price List padrão, em ordem de preferência.
+# Se nenhuma existir no site, cai na Price List de Selling Settings.
+DEFAULT_PRICE_LISTS = ("Venda Padrão", "Padrão")
 
 
 class ServiceDataController(Document):
@@ -27,7 +29,11 @@ class ServiceDataController(Document):
         o Client Script já faz no client side, agora espelhada aqui
         pra cobrir criação via API/import, sem depender do form aberto.
         """
-        resolver = ItemPriceResolver(self.get_price_list())
+        price_list = self.get_price_list()
+        if not price_list:
+            return
+
+        resolver = ItemPriceResolver(price_list)
 
         for item in self.itens:
             # .get() em vez de .rate: o campo pode nem existir no dict
@@ -40,9 +46,29 @@ class ServiceDataController(Document):
         Ponto de extensão: doctypes filhos (ou o próprio documento,
         no futuro, via um campo `price_list` no formulário) podem
         sobrescrever isso pra escolher a lista dinamicamente — por
-        tipo de cliente, por company, etc. Por enquanto, fixo.
+        tipo de cliente, por company, etc.
+
+        Por padrão usa a primeira Price List existente de
+        DEFAULT_PRICE_LISTS; se nenhuma existir, usa a lista de
+        Selling Settings. Sem nenhuma, avisa o usuário em vez de
+        zerar os preços em silêncio.
         """
-        return DEFAULT_PRICE_LIST
+        for name in DEFAULT_PRICE_LISTS:
+            if frappe.db.exists("Price List", name):
+                return name
+
+        fallback = frappe.db.get_single_value("Selling Settings", "selling_price_list")
+        if fallback:
+            return fallback
+
+        frappe.msgprint(
+            "Nenhuma Price List padrão encontrada ("
+            + ", ".join(DEFAULT_PRICE_LISTS)
+            + "). Os valores dos itens não serão preenchidos automaticamente.",
+            alert=True,
+            indicator="orange",
+        )
+        return None
 
     def calculate_totals(self):
         """

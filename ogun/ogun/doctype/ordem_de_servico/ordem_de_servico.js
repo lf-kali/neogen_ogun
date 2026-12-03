@@ -3,7 +3,7 @@
 
 // ogun/ogun/doctype/ordem_de_servico/ordem_de_servico.js
 
-frappe.ui.form.on('Ordem de Serviço', {
+frappe.ui.form.on('Ordem De Servico', {
     onload(frm) {
         frm.set_query('tecnico_responsavel', () => {
             return {
