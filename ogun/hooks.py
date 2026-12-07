@@ -157,9 +157,9 @@ has_permission = {
     "Ordem De Servico": "ogun.ogun.utils.permissions.os_has_permission",
 }
 
-# Leitura de Customer/Item para Técnico e Vendedor (DocTypes do ERPNext)
-after_install = "ogun.setup.rbac.grant_erpnext_read_access"
-after_migrate = ["ogun.setup.rbac.grant_erpnext_read_access"]
+# Permissões de Técnico e Vendedor em DocTypes do ERPNext (ver ogun/setup/rbac.py)
+after_install = "ogun.setup.rbac.grant_erpnext_permissions"
+after_migrate = ["ogun.setup.rbac.grant_erpnext_permissions"]
 
 # DocType Class
 # ---------------
